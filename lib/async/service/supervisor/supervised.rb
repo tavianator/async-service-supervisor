@@ -78,10 +78,7 @@ module Async
 				def prepare!(instance, state: nil)
 					super(instance)
 					
-					worker = supervisor_worker(state: state)
-					worker.run
-					
-					worker
+					return supervisor_worker(state: state).tap(&:run)
 				end
 			end
 		end
